@@ -17,7 +17,7 @@ export default function MangaButton({ manga_name }) {
         let pageCount = 1
         const checkPage = async (num) => {
             try {
-                const response = await fetch(`/images/Manga/${manga_name}_${num}.png`)
+                const response = await fetch(`/images/Manga/${manga_name}_${num}.webp`)
                 return response.ok
             } catch {
                 return false
@@ -105,6 +105,7 @@ export default function MangaButton({ manga_name }) {
         const clickX = e.clientX - rect.left
         const containerWidth = rect.width
 
+        // Change the denominator for skinnier hitboxes on either side of the page
         if (clickX < containerWidth / 3) {
             prevPage()
         } else if (clickX > (containerWidth * 2) / 3) {
@@ -128,7 +129,7 @@ export default function MangaButton({ manga_name }) {
                 onClick={() => setIsOpen(true)}
                 className="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/30 rounded transition-all"
             >
-                <p>{manga_name}</p>
+                <p><span className = "font-black outline-black">DATA_LOG_0: </span>{manga_name}</p>
             </button>
         )
     }
@@ -169,7 +170,7 @@ export default function MangaButton({ manga_name }) {
                             className="min-w-full h-full flex items-center justify-center"
                         >
                             <Image
-                                src={`/images/Manga/${manga_name}_${i + 1}.png`}
+                                src={`/images/Manga/${manga_name}_${i + 1}.webp`}
                                 alt={`${manga_name} page ${i + 1}`}
                                 width={1200}
                                 height={1600}
@@ -183,12 +184,12 @@ export default function MangaButton({ manga_name }) {
 
             {/* Navigation hints */}
             {currentPage > 0 && (
-                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 text-2xl pointer-events-none">
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 text-4xl pointer-events-none">
                     ‹
                 </div>
             )}
             {currentPage < totalPages - 1 && (
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-2xl pointer-events-none">
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-4xl pointer-events-none">
                     ›
                 </div>
             )}
