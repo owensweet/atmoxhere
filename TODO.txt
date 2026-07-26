@@ -11,6 +11,10 @@
 
 - add sizes 1 2 3 4 for amount/availability of each size into firestore and then 
 
+# ADMIN PAGE TODO
+
+- different stock for each size of the items (ask jashin about how he wants to release sizes or if its one by one?)
+
 # ISSUES
 
 - fix the size guide image or make it better idk
