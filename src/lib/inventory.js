@@ -6,15 +6,19 @@ export function totalStock(product) {
 }
 
 export function inStock(product) {
-    return totalStock(product) > 0 || product.stock > 0;
+    if (product.sizes) return totalStock(product) > 0;
+    return (product.stock ?? 0) > 0;
 }
 
 export function hasSizes(product) {
-    return product.sizes && !(ONE_SIZE in (product.sizes));
+    return !!product.sizes && !(ONE_SIZE in product.sizes);
 }
 
-// returns amount available of a size where size is 1-4 and "misc"
-// if the size entered doesnt exist it returns 0
 export function sizeStock(product, size) {
-    return product?.sizes?.[size] ?? 0
+    return product?.sizes?.[size] ?? 0;
+}
+
+export function productSizes(product) {
+    if (!product.sizes) return [];
+    return SIZES.filter(sz => sz in product.sizes);
 }
