@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useParams } from 'next/navigation';
 import '@/styles/globals.css';
 import { inStock, SIZES } from '@/lib/inventory';
+import TextOffset from '@/lib/components/TextOffset';
 
 
 
@@ -138,7 +139,7 @@ export function Card({ name, slug, price, stock, collection, product }) {
 
       {/* TEXT */}
       <div className="p-4 py-6 pt-2 text-white bg-black relative z-0">
-        <h2 className="text-lg font-semibold">{name}</h2>
+        <h2 className="text-lg font-semibold"><TextOffset>{name}</TextOffset></h2>
         <p className="text-md">{inStock(product) ? `$${price}` : '???'}</p>
         <p className="text-xs">[{inStock(product) ? 'available' : 'SUPPLY_LOCKED'}]</p>
       </div>

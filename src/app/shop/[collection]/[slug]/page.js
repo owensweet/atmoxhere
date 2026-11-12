@@ -6,6 +6,7 @@
   import '@/styles/globals.css';
   import { ShoppingCartIcon } from '@heroicons/react/24/solid';
   import { SIZES, inStock } from '@/lib/inventory';
+  import TextOffset from '@/lib/components/TextOffset';
 
   export default function Info() {
   const searchParams = useSearchParams();
@@ -79,7 +80,7 @@ function ProductInfo({ name, slug, description, price, stock, priceID, sizes }) 
       <img src="/images/cyber_line.png" className="w-160 mx-auto my-6 mt-3 max-w-[90%]"/>
       <div className="flex flex-col overflow-hidden w-full h-300 text-center py-0 px-10 gap-5">
         <ImageGallery slug={slug} />
-        <h1 className="text-4xl">{name}</h1>
+        <h1 className="text-4xl"><TextOffset>{name}</TextOffset></h1>
         <p className="text-center text-gray-400">{description}</p>
         <h3 className="text-xl">{stock > 0 ? `${price} USD` : "???"}</h3>
 
