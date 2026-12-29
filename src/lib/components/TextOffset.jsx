@@ -57,6 +57,8 @@ export default function TextOffset({ children }) {
         })
         .join("");
 
+      // the element can already be gone when the page changes; just stop
+      if (!ref.current) return cancelAnimationFrame(raf);
       ref.current.textContent = output;
     }
 

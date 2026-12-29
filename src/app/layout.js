@@ -1,4 +1,4 @@
-import { Kode_Mono } from 'next/font/google';
+import { Kode_Mono, Noto_Sans_JP } from 'next/font/google';
 import './globals.css';
 import ClientWrapper from '@/app/ClientWrapper';
 import Footer from '@/lib/components/Footer';
@@ -9,6 +9,14 @@ const kodeMono = Kode_Mono({
   subsets: ['latin'],
   weight: ['400', '700'],
   display: 'swap',
+});
+
+// for the kanji in the top-left menu
+const notoJP = Noto_Sans_JP({
+  weight: '700',
+  display: 'swap',
+  preload: false,
+  variable: '--font-noto-jp',
 });
 
 export const metadata = {
@@ -41,7 +49,7 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       
-      <body className={`${kodeMono.className} crt overflow-x-hidden overscroll-none min-h-screen flex flex-col`}>
+      <body className={`${kodeMono.className} ${notoJP.variable} crt overflow-x-hidden overscroll-none min-h-screen flex flex-col`}>
         <div className="scanlines"></div>
         <main className="flex-grow"> {/*dont know what flew-grow is for and if it works with the footer properly */}
           <ClientWrapper>{children}<div className="h-152 pointer-events-none z-0" /></ClientWrapper>

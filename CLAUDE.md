@@ -49,5 +49,9 @@ npm run lint     # ESLint
 
 Global theme is in `src/app/globals.css`. Dark green CRT aesthetic (`--background: hsl(154 50% 11%)`). Font is Kode Mono loaded via `next/font/google` in `layout.js`. CRT scanline effects are applied via `.crt` and `.scanlines` CSS classes. Tailwind v4 is used (config via `postcss.config.mjs`, no `tailwind.config.js`). Sci-fi but with a slightly dystopian theme.
 
+### Design references
+
+`prototypes/inspo/` holds the visual references for the site's UI (PS2-era game menus: Digital Devil Saga, Persona, FFXIII, Zone of the Enders, Xbox dashboard, plus screenshots of earlier iterations). Keep this folder. Look at it before designing or restyling UI. The top-left menu (`src/lib/components/HudMenu.jsx`) was designed from these.
+
 ### Big Task
 How to manage orders and items (the co-founder needs to be able to add items and photos). We already have the redundancy of uploading the photos and item info to stripe. but also firebase. im not really sure but I need to program a solution myself and I just want some guidance. 

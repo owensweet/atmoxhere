@@ -8,6 +8,8 @@ import { useParams } from 'next/navigation';
 import '@/styles/globals.css';
 import { inStock, SIZES } from '@/lib/inventory';
 import TextOffset from '@/lib/components/TextOffset';
+import Link from 'next/link';
+import { collections } from '@/app/page.js';
 
 
 
@@ -78,6 +80,23 @@ export default function CollectionPage() {
       </div>
       <h1 className="text-4xl flex items-center justify-center mt-0 font-extrabold py-0">{ params.collection }</h1>
       <img src="/images/cyber_line.png" className="w-160 mx-auto my-8 mt-3 max-w-[90%]"/>
+      {/* collection picker: one icon per collection, the one you're on is lit */}
+      <nav className="flex flex-wrap justify-center gap-1.5 px-4 mb-10">
+        {['all', ...collections].map(name => (
+          <Link
+            key={name}
+            href={`/shop/${name}`}
+            title={name}
+            className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 ease-out ${name === 'all' ? 'text-sm border-2 border-white/60 bg-linear-to-b from-white/30 via-white/5 to-black/40 backdrop-blur-sm shadow-[inset_0_0_0_3px_rgba(0,0,0,0.35),inset_0_3px_6px_rgba(255,255,255,0.35)]' : ''} ${params.collection === name ? 'opacity-100 scale-110' : 'opacity-40 hover:opacity-100'}`}
+          >
+            {name === 'all' ? 'all' : <Image src={`/images/Icons/${name}.webp`} alt={name} width={44} height={44} />}
+            {/* small glowing square under the one you're on */}
+            {params.collection === name && (
+              <span className="absolute -bottom-3 w-1.5 h-1.5 bg-white shadow-[0_0_6px_white] animate-fade-in" />
+            )}
+          </Link>
+        ))}
+      </nav>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 px-8">
         {products.map(product => (
             <Card
@@ -105,7 +124,7 @@ export function Card({ name, slug, price, stock, collection, product }) {
   return (
     <div
       onClick={handleClick}
-      className="relative max-w-[380px] min-h-[100px] w-full h-full mx-auto rounded p-5 overflow-hidden shadow-md"
+      className="relative isolate max-w-[380px] min-h-[100px] w-full h-full mx-auto rounded p-5 overflow-hidden shadow-md"
     >
       <Image 
         src={`/images/Icons/${collection}.webp`}

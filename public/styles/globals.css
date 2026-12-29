@@ -97,6 +97,7 @@
   background-size: 100% 4px;
   pointer-events: none;
   opacity: 0.3;
+  z-index: 10; /* sits over the top-left menu too */
 }
 
 .crt {

@@ -1,0 +1,87 @@
+/* hud menu: the top-left button and the menu that opens out of it.
+   everything is scoped under .atx-hud so the short class names don't clash with the site */
+
+.atx-hud {
+  --neon: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 5px rgb(255 255 255 / 0.75)) drop-shadow(0 0 12px rgb(255 255 255 / 0.3));
+  --neon-hot: drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px rgb(255 255 255 / 0.9)) drop-shadow(0 0 18px rgb(255 255 255 / 0.45));
+  /* under the site's crt layers (z 10 and 20) so the vignette, colour fringe and
+     scanlines sit on top of the menu too, but above the page (nothing there goes past z 2) */
+  position: absolute; inset: 0; z-index: 9; pointer-events: none;
+}
+.atx-hud * { box-sizing: border-box; }
+
+/* fixed so it covers the screen even if the page is scrolled */
+.atx-hud .backdrop {
+  position: fixed; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.35) 0 1px, transparent 1px 3px),
+    rgb(1 4 3 / 0.85);
+  opacity: 0;
+}
+.atx-hud.open .backdrop { pointer-events: auto; }
+
+.atx-hud .corner-left { position: absolute; top: 4px; left: -5px; width: 100px; max-width: none; z-index: 2; pointer-events: none; }
+
+/* the button */
+.atx-hud .trigger {
+  position: absolute; left: 18px; top: 26px; z-index: 4;
+  width: 36px; height: 36px; padding: 0;
+  border: 2px solid white; border-radius: 50%;
+  background: transparent; color: white; cursor: pointer;
+  display: flex; justify-content: center;
+  pointer-events: auto;
+}
+.atx-hud .trigger svg { width: 22px; height: 22px; margin-top: 5px; overflow: visible; }
+
+/* ring pieces around the button */
+.atx-hud .hud-ring {
+  position: absolute; left: 36px; top: 44px; z-index: 3;
+  width: 160px; height: 160px; margin: -80px 0 0 -80px;
+  filter: var(--neon);
+}
+.atx-hud .hud-ring svg { width: 100%; height: 100%; overflow: visible; }
+.atx-hud .hud-ring .piece, .atx-hud .hud-ring .blade { fill: white; }
+
+/* pieces: each a div holding a black fill layer under a glowing layer */
+.atx-hud .part { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+.atx-hud .part svg { position: absolute; inset: 0; overflow: visible; }
+.atx-hud .part svg.lit { filter: var(--neon); transition: filter 300ms ease-out; }
+.atx-hud .part .fill { fill: rgb(3 7 6); }
+.atx-hud .part .edge { fill: none; stroke: white; stroke-width: 2; stroke-linejoin: miter; stroke-miterlimit: 10; }
+.atx-hud .part .solid { fill: white; fill-rule: evenodd; }
+
+/* one row */
+.atx-hud .row { position: absolute; z-index: 2; }
+.atx-hud .spinebox { position: absolute; inset: 0; z-index: 1; }
+.atx-hud .tape { position: absolute; inset: 0; }
+
+/* text is centred on its point */
+.atx-hud .item, .atx-hud .kanji {
+  position: absolute; white-space: nowrap; color: white; text-decoration: none;
+  transform: translate(-50%, -50%);
+}
+.atx-hud .item { padding: 14px 40px; display: flex; gap: 10px; align-items: center; }
+.atx-hud.open .item { pointer-events: auto; }
+.atx-hud .kanji {
+  font-family: var(--font-noto-jp), sans-serif; font-weight: 700; font-size: 21px; line-height: 1;
+  /* glow plus the same pink / cyan fringe as the site's .crt text */
+  text-shadow: 0 0 2px #fff, 0 0 8px rgb(255 255 255 / 0.5), 1px 1px rgba(255, 0, 255, 0.5), -1px -1px rgba(0, 255, 255, 0.4);
+  pointer-events: none;
+}
+.atx-hud .kanji b { display: inline-block; font-weight: inherit; transform: scaleX(1.8); }
+.atx-hud .chev { position: absolute; font-size: 9px; letter-spacing: 0.1em; opacity: 0.5; transform: translate(0, -50%); pointer-events: none; color: white; }
+.atx-hud .en i { position: relative; display: inline-block; font-style: normal; }
+.atx-hud .en i s { position: absolute; left: 0; top: 0; text-decoration: none; opacity: 0; }
+.atx-hud .en u { text-decoration: none; }
+.atx-hud .bracket { font-size: 14px; opacity: 0.45; transition: transform 300ms ease-out, opacity 300ms ease-out; }
+
+/* hover: brackets step out a little and light up. only while open, so the one you
+   clicked doesn't stay lit while the menu closes */
+.atx-hud.open .item:hover .bracket:first-child { transform: translateX(-4px); opacity: 1 !important; }
+.atx-hud.open .item:hover .bracket:last-child { transform: translateX(4px); opacity: 1 !important; }
+
+/* same as the product card names: font-semibold text-lg, in the site font */
+.atx-hud .en { font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.75rem; }
+
+/* hover: just a little more glow */
+.atx-hud.open .row:has(.item:hover) svg.lit { filter: var(--neon-hot); }
