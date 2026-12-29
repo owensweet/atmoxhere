@@ -6,6 +6,8 @@
 
 - admin page can edit/see products orders
 
+better displays for items and model photos on the site like sanctus
+
 
 # IMMEDIATE CHANGE
 
@@ -38,10 +40,6 @@
 # ideas / bugs
 
 - data log numbers dont work
-
-- hamburger menu instead of lore button on the left (cool animation + feel vv important)
-
-  - straight angle wire lines connecting
 
 - route.js line 106
 
