@@ -9,6 +9,7 @@ import '@/styles/globals.css';
 import { inStock, SIZES } from '@/lib/inventory';
 import TextOffset from '@/lib/components/TextOffset';
 import Link from 'next/link';
+import MatrixBackground from '@/lib/components/MatrixBackground';
 import { collections } from '@/app/page.js';
 
 
@@ -21,9 +22,6 @@ export default function CollectionPage() {
   const [loading, setLoading] = useState(true);
   
 
-  const charLength = 12000;
-  const [chars, setChars] = useState('');
-  const matrixChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝ'
 
   useEffect(() => {
     const fetchData = async () => {
@@ -48,36 +46,12 @@ export default function CollectionPage() {
     fetchData();
   }, [params.collection])
 
-  // For matrix effect
-  useEffect(() => {
-    const generateChars = () => {
-      let result = '';
-      for (let i = 0; i < charLength; i++)
-      {
-        result += matrixChars[Math.floor(Math.random() * matrixChars.length)];
-      }
-      return result;
-    };
-
-    setChars(generateChars());
-
-    const interval = setInterval(() => {
-      setChars(generateChars());
-    }, 150);
-
-    return () => clearInterval(interval);
-
-  }, []);
 
 
 
   return (
     <div className="pt-0">
-      <div className="fixed inset-0 w-full h-full overflow-hidden pointer-events-none z-[-1]">
-        <div className="w-full h-full text-teal-700 opacity-38 text-m leading-tight break-all whitespace-pre-wrap p-2">
-          {chars}
-        </div>
-      </div>
+      <MatrixBackground />
       <h1 className="text-4xl flex items-center justify-center mt-0 font-extrabold py-0">{ params.collection }</h1>
       <img src="/images/cyber_line.png" className="w-160 mx-auto my-8 mt-3 max-w-[90%]"/>
       {/* collection picker: one icon per collection, the one you're on is lit */}

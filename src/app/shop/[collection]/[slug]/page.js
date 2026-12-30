@@ -162,7 +162,7 @@ function ProductInfo({ name, slug, description, price, stock, priceID, sizes }) 
       const str = "_ ".repeat(currentIndex) + (currentIndex + 1) + " ".repeat(currentIndex + 1) + "_ ".repeat(images.length - (currentIndex) - 1); // first letter was '0 ' but now its a number and i kind of like it 
     
       return (
-        <div className="flex flex-col items-center mt-4 space-y-4">
+        <div className="isolate flex flex-col items-center mt-4 space-y-4">
           <Image
             src={images[currentIndex]}
             alt={`${slug} image ${currentIndex + 1}`}

@@ -348,27 +348,36 @@ function build(hud, onNavigate) {
   const tape = document.createElement('div')
   tape.className = 'tape'
   frame.appendChild(tape)
+  // spine pieces get a box just big enough for their shape. full-screen boxes looked the
+  // same but made a phone hold 19 screen-sized glowing layers in memory
+  const spinePart = (pts, solid, [ox, oy]) => {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1])
+    const x0 = Math.floor(Math.min(...xs)) - 2, y0 = Math.floor(Math.min(...ys)) - 2
+    const w = Math.ceil(Math.max(...xs)) + 2 - x0, h = Math.ceil(Math.max(...ys)) + 2 - y0
+    const node = part(tape, w, h, pts.map(([x, y]) => [x - x0, y - y0]), solid)
+    node.style.left = x0 + 'px'
+    node.style.top = y0 + 'px'
+    node.style.transformOrigin = `${f(ox - x0)}px ${f(oy - y0)}px`
+    return node
+  }
   // the dots cascade down from the circle, one after another
   const DOT_STEP = 45
   gaps.forEach(([a, b], i) => {
     const m = (a + b) / 2, d = 1.7
-    const dot = part(tape, 390, 900, [[cx - d, m - d], [cx + d, m - d], [cx + d, m + d], [cx - d, m + d]], true)
-    dot.style.transformOrigin = `${cx}px ${m}px`
+    const dot = spinePart([[cx - d, m - d], [cx + d, m - d], [cx + d, m + d], [cx - d, m + d]], true, [cx, m])
     const t = FIRE + i * DOT_STEP
     track(dot, [[t, { transform: 'scale(0)' }, OUT], [t + 100, { transform: 'scale(1)' }]])
   })
   // each vertebra hinges down open from its top edge, then its solid core grows
   blocks.forEach((b, k) => {
     const yt = rows[k].top + 2, t = rows[k].bt - 60
-    const outline = part(tape, 390, 900, b.outline, false)
-    outline.style.transformOrigin = `${cx}px ${yt}px`
+    const outline = spinePart(b.outline, false, [cx, yt])
     track(outline, [
       [t, { transform: 'perspective(300px) rotateX(-90deg)', opacity: 0 }],
       [t + 1, { transform: 'perspective(300px) rotateX(-90deg)', opacity: 1 }, OUT],
       [t + 180, { transform: 'perspective(300px) rotateX(0deg)', opacity: 1 }],
     ])
-    const core = part(tape, 390, 900, b.core, true)
-    core.style.transformOrigin = `${cx}px ${(yt + rows[k].top + H - 2) / 2}px`
+    const core = spinePart(b.core, true, [cx, (yt + rows[k].top + H - 2) / 2])
     track(core, [[t + 110, { transform: 'scale(0)' }, OUT], [t + 260, { transform: 'scale(1)' }]])
   })
 
@@ -475,6 +484,7 @@ function build(hud, onNavigate) {
     if (open === isOpen) return
     isOpen = open
     hud.classList.toggle('open', open)
+    if (open) hud.classList.remove('idle')
     trigger.setAttribute('aria-expanded', open)
     // put every piece on one shared time before changing direction, so nothing jumps
     const now = Math.max(...anims.map(a => a.currentTime ?? 0))
@@ -485,7 +495,10 @@ function build(hud, onNavigate) {
       a.playbackRate = open ? rate : -rate
       a.play()
     })
+    // once it has fully closed, switch the hidden menu layers off so they cost nothing
+    if (!open) Promise.all(anims.map(a => a.finished)).then(() => { if (!isOpen) hud.classList.add('idle') }).catch(() => {})
   }
+  hud.classList.add('idle')
 
   const onTrigger = () => setOpen(!isOpen)
   const onBackdrop = () => setOpen(false)
@@ -500,7 +513,7 @@ function build(hud, onNavigate) {
     document.removeEventListener('keydown', onKey)
     anims.forEach(a => a.cancel())
     made.forEach(n => n.remove())
-    hud.classList.remove('open')
+    hud.classList.remove('open', 'idle')
   }
   return { setOpen, cleanup }
 }

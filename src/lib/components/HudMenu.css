@@ -9,6 +9,8 @@
   position: absolute; inset: 0; z-index: 9; pointer-events: none;
 }
 .atx-hud * { box-sizing: border-box; }
+/* fully closed: the menu layers are switched off (their animations keep their place) */
+.atx-hud.idle .backdrop, .atx-hud.idle .hud-ring, .atx-hud.idle .spinebox, .atx-hud.idle .row { display: none; }
 
 /* fixed so it covers the screen even if the page is scrolled */
 .atx-hud .backdrop {
