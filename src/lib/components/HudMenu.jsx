@@ -484,6 +484,8 @@ function build(hud, onNavigate) {
     if (open === isOpen) return
     isOpen = open
     hud.classList.toggle('open', open)
+    // things that sit above the crt layers (like the product photo) drop under the menu while it's open
+    if (open) document.documentElement.classList.add('hud-open')
     if (open) hud.classList.remove('idle')
     trigger.setAttribute('aria-expanded', open)
     // put every piece on one shared time before changing direction, so nothing jumps
@@ -496,7 +498,9 @@ function build(hud, onNavigate) {
       a.play()
     })
     // once it has fully closed, switch the hidden menu layers off so they cost nothing
-    if (!open) Promise.all(anims.map(a => a.finished)).then(() => { if (!isOpen) hud.classList.add('idle') }).catch(() => {})
+    if (!open) Promise.all(anims.map(a => a.finished)).then(() => {
+      if (!isOpen) { hud.classList.add('idle'); document.documentElement.classList.remove('hud-open') }
+    }).catch(() => {})
   }
   hud.classList.add('idle')
 
@@ -514,6 +518,7 @@ function build(hud, onNavigate) {
     anims.forEach(a => a.cancel())
     made.forEach(n => n.remove())
     hud.classList.remove('open', 'idle')
+    document.documentElement.classList.remove('hud-open')
   }
   return { setOpen, cleanup }
 }

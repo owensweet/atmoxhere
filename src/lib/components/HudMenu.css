@@ -22,6 +22,9 @@
 }
 .atx-hud.open .backdrop { pointer-events: auto; }
 
+/* things kept above the crt layers drop back under the menu while it's open, so they get darkened too */
+.hud-open .above-crt { z-index: auto; }
+
 .atx-hud .corner-left { position: absolute; top: 4px; left: -5px; width: 100px; max-width: none; z-index: 2; pointer-events: none; }
 
 /* the button */

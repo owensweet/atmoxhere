@@ -162,15 +162,18 @@ function ProductInfo({ name, slug, description, price, stock, priceID, sizes }) 
       const str = "_ ".repeat(currentIndex) + (currentIndex + 1) + " ".repeat(currentIndex + 1) + "_ ".repeat(images.length - (currentIndex) - 1); // first letter was '0 ' but now its a number and i kind of like it 
     
       return (
-        <div className="isolate flex flex-col items-center mt-4 space-y-4">
-          <Image
-            src={images[currentIndex]}
-            alt={`${slug} image ${currentIndex + 1}`}
-            width={300}
-            height={300}
-            className="rounded border z-30"
-            style={{ filter: 'drop-shadow(0 0 16px rgba(180, 140, 280, 0.2))' }}
-          />
+        <div className="flex flex-col items-center mt-4 space-y-4">
+          {/* z-30 keeps the photo above the crt layers; above-crt lets it drop under the menu when it opens */}
+          <div className="z-30 above-crt">
+            <Image
+              src={images[currentIndex]}
+              alt={`${slug} image ${currentIndex + 1}`}
+              width={300}
+              height={300}
+              className="rounded border"
+              style={{ filter: 'drop-shadow(0 0 16px rgba(180, 140, 280, 0.2))' }}
+            />
+          </div>
           <div className="flex gap-4">
             <button
               onClick={handlePrev}
