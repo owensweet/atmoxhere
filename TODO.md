@@ -8,6 +8,12 @@
 
 better displays for items and model photos on the site like sanctus
 
+  - EACH COLLECTION SHOULD HAVE A MODEL PHOTO W IT SHOWING BEFORE THE PIECES
+
+- EASY ASF UI CHANGE FOR THE COUNTRY SELECTOR PAGE BECAUSE ITS MANDATORY USER FLOW
+
+- Is there better way to get country or to calculate shipping costs in generallets k
+
 
 # IMMEDIATE CHANGE
 
